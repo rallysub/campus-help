@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Кампус Помощь</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><span>кампус<span class="brand-dot">.</span>помощь</span></div>
+    <span class="top-caption">Справочная учебной платформы</span>
+    <div class="account" id="account" hidden>
+      <span class="account-avatar" id="account-avatar" aria-hidden="true"></span>
+      <span id="account-name"></span>
+      <button class="quiet-button" type="button" id="logout">Выйти</button>
+    </div>
+  </header>
+
+  <main class="landing" id="auth-view">
+    <section class="landing-intro" aria-labelledby="auth-intro-title">
+      <div class="intro-copy">
+        <span class="intro-label"><i></i> ПОДДЕРЖКА СТУДЕНТОВ</span>
+        <h1 id="auth-intro-title">Помощь<br>по учёбе<span>.</span></h1>
+        <p>Спросите, где найти запись урока, как сдать домашнюю работу или скачать сертификат.</p>
+      </div>
+      <div class="preview" aria-hidden="true">
+        <div class="preview-question">Где посмотреть запись урока?</div>
+        <div class="preview-answer"><span class="brand-mark"><i></i></span><span>Записи прошедших занятий можно найти в разделе «Материалы» вашего курса.</span></div>
+      </div>
+      <div class="intro-grid" aria-hidden="true"></div>
+    </section>
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-content">
+        <h2 id="auth-title">Войти в чат</h2>
+        <p id="auth-description">Войдите, чтобы читать свои диалоги и задавать новые вопросы.</p>
+        <div class="auth-tabs" aria-label="Вход или регистрация">
+          <button class="active" type="button" id="login-mode" aria-pressed="true">Вход</button>
+          <button type="button" id="register-mode" aria-pressed="false">Регистрация</button>
+        </div>
+        <form id="auth-form">
+          <label for="username">Логин</label>
+          <input id="username" autocomplete="username" placeholder="Например, student" inputmode="text" spellcheck="false" autocapitalize="none" required minlength="3" maxlength="32">
+          <label for="password">Пароль</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="От 8 символов" required minlength="8" maxlength="128">
+          <p class="error" id="auth-error" role="alert" hidden></p>
+          <button class="primary auth-submit" type="submit" id="auth-submit">Войти</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <main class="workspace" id="chat-view" hidden>
+    <aside class="sidebar" aria-label="Диалоги">
+      <button class="primary new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> Новый диалог</button>
+      <div class="history-label">История</div>
+      <p class="history-empty" id="history-empty">Здесь появятся ваши диалоги.</p>
+      <nav class="session-list" id="sessions" aria-label="История диалогов"></nav>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener">Документация API <span aria-hidden="true">↗</span></a>
+    </aside>
+    <section class="conversation" aria-labelledby="chat-title">
+      <div class="conversation-header">
+        <span class="brand-mark chat-mark" aria-hidden="true"><i></i></span>
+        <div><h1 id="chat-title">Чат с поддержкой</h1><p><span class="status-dot"></span> Автоматический помощник</p></div>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="welcome" id="welcome">
+          <span class="brand-mark welcome-mark" aria-hidden="true"><i></i></span>
+          <h2>Чем помочь?</h2>
+          <p>Задайте вопрос или выберите одну из частых тем.</p>
+          <div class="topics" id="topics">
+            <button type="button" data-prompt="Где найти запись урока?"><span>Уроки и записи</span><span aria-hidden="true">↗</span></button>
+            <button type="button" data-prompt="Как отправить домашнее задание?"><span>Домашние задания</span><span aria-hidden="true">↗</span></button>
+            <button type="button" data-prompt="Как восстановить пароль?"><span>Вход в аккаунт</span><span aria-hidden="true">↗</span></button>
+            <button type="button" data-prompt="Где скачать сертификат?"><span>Сертификаты</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="thread" id="messages" role="log" aria-label="Сообщения" aria-live="polite"></div>
+      </div>
+      <div class="composer-wrap">
+        <p class="error composer-error" id="chat-error" role="alert" hidden></p>
+        <form id="composer" class="composer">
+          <label class="screen-reader" for="message">Сообщение</label>
+          <textarea id="message" rows="2" maxlength="1000" placeholder="Напишите сообщение…" required></textarea>
+          <button class="primary send" id="send" type="submit" aria-label="Отправить сообщение" title="Отправить сообщение">↑</button>
+        </form>
+        <div class="composer-meta"><span id="composer-status" role="status">Enter, чтобы отправить</span><span id="message-count">0 / 1000</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
